@@ -1820,12 +1820,28 @@
     },
     "helpText": "选择特定的麦克风或使用系统默认设置。",
     "inputDevice": "输入设备",
+    "inputChannel": {
+      "label": "输入通道",
+      "helpText": "音频接口上麦克风所插入的输入。",
+      "mix": "所有输入（混合）",
+      "option": "输入 {{number}}",
+      "unavailable": "此设备上没有输入 {{number}}。将改为混合两个输入。"
+    },
     "noBuiltInDetected": "未检测到内置麦克风，正在使用系统默认设备。",
     "preferBuiltIn": {
       "description": "外接麦克风可能导致延迟或降低转录质量",
       "label": "优先使用内置麦克风"
     },
     "systemDefault": "系统默认",
+    "testMic": {
+      "label": "测试麦克风",
+      "description": "打开麦克风并观察电平表以检查所选输入。",
+      "listening": "正在监听 {{input}} · {{device}}",
+      "level": "输入电平",
+      "errors": {
+        "deviceLost": "麦克风已断开连接。"
+      }
+    },
     "unknownDevice": "未知设备",
     "using": "当前使用：{{device}}",
     "warmHold": {

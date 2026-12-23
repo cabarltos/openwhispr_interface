@@ -655,6 +655,8 @@ export default function SettingsPage({
     setMicrophoneSelectionMode,
     setSelectedMicDevice,
     setMicWarmHoldSeconds,
+    micInputChannel,
+    setMicInputChannel,
     setUiLanguage,
     updateTranscriptionSettings,
     notificationsEnabled,
@@ -707,6 +709,8 @@ export default function SettingsPage({
       setMicrophoneSelectionMode: settings.setMicrophoneSelectionMode,
       setSelectedMicDevice: settings.setSelectedMicDevice,
       setMicWarmHoldSeconds: settings.setMicWarmHoldSeconds,
+      micInputChannel: settings.micInputChannel,
+      setMicInputChannel: settings.setMicInputChannel,
       setUiLanguage: settings.setUiLanguage,
       updateTranscriptionSettings: settings.updateTranscriptionSettings,
       notificationsEnabled: settings.notificationsEnabled,
@@ -2006,6 +2010,8 @@ export default function SettingsPage({
             setMicrophoneSelectionMode={setMicrophoneSelectionMode}
             setSelectedMicDevice={setSelectedMicDevice}
             setMicWarmHoldSeconds={setMicWarmHoldSeconds}
+            micInputChannel={micInputChannel}
+            onMicInputChannelChange={setMicInputChannel}
             audioCuesEnabled={audioCuesEnabled}
             setAudioCuesEnabled={setAudioCuesEnabled}
             pauseMediaOnDictation={pauseMediaOnDictation}

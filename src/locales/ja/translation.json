@@ -1820,12 +1820,28 @@
     },
     "helpText": "特定のマイクを選択するか、システムのデフォルト設定を使用してください。",
     "inputDevice": "入力デバイス",
+    "inputChannel": {
+      "label": "入力チャンネル",
+      "helpText": "オーディオインターフェイスでマイクを接続している入力です。",
+      "mix": "すべての入力をミックス",
+      "option": "入力 {{number}}",
+      "unavailable": "入力 {{number}} はこのデバイスでは使用できません。代わりに両方の入力がミックスされます。"
+    },
     "noBuiltInDetected": "内蔵マイクが検出されません。システムのデフォルトを使用しています。",
     "preferBuiltIn": {
       "description": "外部マイクは遅延や文字起こし品質の低下を引き起こす場合があります",
       "label": "内蔵マイクを優先"
     },
     "systemDefault": "システムデフォルト",
+    "testMic": {
+      "label": "マイクをテスト",
+      "description": "マイクを開いてメーターを確認し、選択した入力をチェックします。",
+      "listening": "{{input}} · {{device}} をモニター中",
+      "level": "入力レベル",
+      "errors": {
+        "deviceLost": "マイクが切断されました。"
+      }
+    },
     "unknownDevice": "不明なデバイス",
     "using": "使用中: {{device}}",
     "warmHold": {

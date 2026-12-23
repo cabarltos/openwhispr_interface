@@ -1914,12 +1914,28 @@
     },
     "helpText": "Sélectionnez un microphone spécifique ou utilisez le réglage par défaut du système.",
     "inputDevice": "Périphérique d'entrée",
+    "inputChannel": {
+      "label": "Canal d’entrée",
+      "helpText": "L’entrée sur laquelle votre microphone est branché sur une interface audio.",
+      "mix": "Toutes les entrées (mixage)",
+      "option": "Entrée {{number}}",
+      "unavailable": "L’entrée {{number}} n’est pas disponible sur cet appareil. Les deux entrées sont mixées à la place."
+    },
     "noBuiltInDetected": "Aucun microphone intégré détecté. Utilisation du réglage par défaut du système.",
     "preferBuiltIn": {
       "description": "Les microphones externes peuvent causer de la latence ou réduire la qualité de transcription",
       "label": "Préférer le microphone intégré"
     },
     "systemDefault": "Par défaut du système",
+    "testMic": {
+      "label": "Tester le microphone",
+      "description": "Ouvrir le microphone et observer le vumètre pour vérifier l’entrée choisie.",
+      "listening": "Écoute de {{input}} · {{device}}",
+      "level": "Niveau d’entrée",
+      "errors": {
+        "deviceLost": "Le microphone a été déconnecté."
+      }
+    },
     "unknownDevice": "Appareil inconnu",
     "using": "Utilisation : {{device}}",
     "warmHold": {

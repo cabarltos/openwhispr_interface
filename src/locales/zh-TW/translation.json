@@ -1820,12 +1820,28 @@
     },
     "helpText": "選擇特定的麥克風，或使用系統預設裝置。",
     "inputDevice": "輸入裝置",
+    "inputChannel": {
+      "label": "輸入通道",
+      "helpText": "音訊介面上麥克風所插入的輸入。",
+      "mix": "所有輸入（混合）",
+      "option": "輸入 {{number}}",
+      "unavailable": "此裝置上沒有輸入 {{number}}。將改為混合兩個輸入。"
+    },
     "noBuiltInDetected": "未偵測到內建麥克風。使用系統預設裝置。",
     "preferBuiltIn": {
       "description": "外接麥克風可能造成延遲或降低轉錄品質",
       "label": "優先使用內建麥克風"
     },
     "systemDefault": "系統預設",
+    "testMic": {
+      "label": "測試麥克風",
+      "description": "開啟麥克風並觀察電平表以檢查所選輸入。",
+      "listening": "正在監聽 {{input}} · {{device}}",
+      "level": "輸入電平",
+      "errors": {
+        "deviceLost": "麥克風已中斷連線。"
+      }
+    },
     "unknownDevice": "未知裝置",
     "using": "使用中：{{device}}",
     "warmHold": {

@@ -1914,12 +1914,28 @@
     },
     "helpText": "Select a specific microphone or use the system default setting.",
     "inputDevice": "Input Device",
+    "inputChannel": {
+      "label": "Input Channel",
+      "helpText": "The input your microphone is plugged into on an audio interface.",
+      "mix": "All inputs (mix)",
+      "option": "Input {{number}}",
+      "unavailable": "Input {{number}} is not available on this device. Both inputs are mixed instead."
+    },
     "noBuiltInDetected": "No built-in microphone detected. Using system default.",
     "preferBuiltIn": {
       "description": "External microphones may cause latency or reduced transcription quality",
       "label": "Prefer Built-in Microphone"
     },
     "systemDefault": "System Default",
+    "testMic": {
+      "label": "Test Microphone",
+      "description": "Open the microphone and watch the meter to check the input you picked.",
+      "listening": "Listening to {{input}} · {{device}}",
+      "level": "Input level",
+      "errors": {
+        "deviceLost": "The microphone disconnected."
+      }
+    },
     "unknownDevice": "Unknown Device",
     "using": "Using: {{device}}",
     "warmHold": {

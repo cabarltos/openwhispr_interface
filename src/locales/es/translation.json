@@ -1872,12 +1872,28 @@
     },
     "helpText": "Selecciona un micrófono específico o usa la configuración predeterminada del sistema.",
     "inputDevice": "Dispositivo de entrada",
+    "inputChannel": {
+      "label": "Canal de entrada",
+      "helpText": "La entrada en la que está enchufado tu micrófono en una interfaz de audio.",
+      "mix": "Todas las entradas (mezcla)",
+      "option": "Entrada {{number}}",
+      "unavailable": "La entrada {{number}} no está disponible en este dispositivo. En su lugar se mezclan ambas entradas."
+    },
     "noBuiltInDetected": "No se detectó micrófono integrado. Usando el predeterminado del sistema.",
     "preferBuiltIn": {
       "description": "Los micrófonos externos pueden causar latencia o menor calidad de transcripción",
       "label": "Preferir micrófono integrado"
     },
     "systemDefault": "Predeterminado del sistema",
+    "testMic": {
+      "label": "Probar micrófono",
+      "description": "Abre el micrófono y observa el medidor para comprobar la entrada elegida.",
+      "listening": "Escuchando {{input}} · {{device}}",
+      "level": "Nivel de entrada",
+      "errors": {
+        "deviceLost": "El micrófono se ha desconectado."
+      }
+    },
     "unknownDevice": "Dispositivo desconocido",
     "using": "Usando: {{device}}",
     "warmHold": {

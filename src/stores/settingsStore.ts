@@ -152,6 +152,7 @@ import {
   parseAnnotateTargetByContext,
   recordContextTarget,
 } from "../components/annotate/annotateContextMemory";
+import { MIC_INPUT_CHANNEL_MIX, snapMicInputChannel } from "../helpers/inputChannel";
 
 let _ReasoningService: typeof import("../services/ReasoningService").default | null = null;
 
@@ -700,6 +701,7 @@ const ARRAY_SETTINGS = new Set([
 const NUMERIC_SETTINGS = new Set([
   "micWarmHoldSeconds",
   "meetingMicChannel",
+  "micInputChannel",
   "audioRetentionDays",
   "transcriptRetentionDays",
   "annotateCaptureRetentionDays",
@@ -1746,6 +1748,7 @@ export interface SettingsState
   setMicrophoneSelectionMode: (mode: MicrophoneSelectionMode) => void;
   setSelectedMicDevice: (deviceId: string, label: string) => void;
   setMicWarmHoldSeconds: (seconds: number) => void;
+  setMicInputChannel: (channel: number) => void;
 
   setTheme: (value: "light" | "dark" | "auto") => void;
   setCloudBackupEnabled: (value: boolean) => void;
@@ -2246,6 +2249,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   selectedMicDeviceId: readString("selectedMicDeviceId", ""),
   selectedMicDeviceLabel: readString("selectedMicDeviceLabel", ""),
   micWarmHoldSeconds: snapMicWarmHold(readNumber("micWarmHoldSeconds", 0)),
+  // Which input of the capture device dictation hears: -1 mixes them (the
+  // behaviour before this setting), 0 is Input 1, 1 is Input 2, and so on.
+  micInputChannel: snapMicInputChannel(readNumber("micInputChannel", MIC_INPUT_CHANNEL_MIX)),
 
   theme: (() => {
     const v = readString("theme", "auto");
@@ -3193,6 +3199,11 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     const snapped = snapMicWarmHold(value);
     if (isBrowser) localStorage.setItem("micWarmHoldSeconds", String(snapped));
     set({ micWarmHoldSeconds: snapped });
+  },
+  setMicInputChannel: (channel: number) => {
+    const snapped = snapMicInputChannel(channel);
+    if (isBrowser) localStorage.setItem("micInputChannel", String(snapped));
+    set({ micInputChannel: snapped });
   },
   setAudioRetentionDays: createNumberSetter("audioRetentionDays"),
   setTranscriptRetentionDays: createNumberSetter("transcriptRetentionDays"),
@@ -4955,6 +4966,8 @@ export async function initializeSettings(): Promise<void> {
         value = snapMicWarmHold(parsed);
       } else if (key === "meetingMicChannel") {
         value = snapMeetingMicChannel(parsed);
+      } else if (key === "micInputChannel") {
+        value = snapMicInputChannel(parsed);
       } else {
         value = parsed;
       }

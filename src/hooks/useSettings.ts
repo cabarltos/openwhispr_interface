@@ -105,6 +105,8 @@ export interface MicrophoneSettings {
   selectedMicDeviceId: string;
   selectedMicDeviceLabel: string;
   micWarmHoldSeconds: number;
+  /** -1 mixes the device's inputs; 0 is Input 1, 1 is Input 2, and so on. */
+  micInputChannel: number;
 }
 
 export interface ApiKeySettings {

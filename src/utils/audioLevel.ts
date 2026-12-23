@@ -33,3 +33,15 @@ export function analyserRms(
   }
   return Math.sqrt(sumSquares / sampleCount);
 }
+
+/** RMS as dBFS: 0 dB is full scale, silence is -Infinity. */
+export function rmsToDbfs(rms: number): number {
+  return rms > 0 ? 20 * Math.log10(rms) : -Infinity;
+}
+
+/** A meter's fill (0..100) for an RMS level, with `floorDb` at the bottom. */
+export function rmsToPercent(rms: number, floorDb = -60): number {
+  if (!(rms > 0)) return 0;
+  const db = Math.max(rmsToDbfs(rms), floorDb);
+  return ((db - floorDb) / -floorDb) * 100;
+}

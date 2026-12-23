@@ -1914,12 +1914,28 @@
     },
     "helpText": "Wählen Sie ein bestimmtes Mikrofon oder verwenden Sie die Systemstandardeinstellung.",
     "inputDevice": "Eingabegerät",
+    "inputChannel": {
+      "label": "Eingangskanal",
+      "helpText": "Der Eingang, an dem Ihr Mikrofon an einem Audiointerface angeschlossen ist.",
+      "mix": "Alle Eingänge (Mix)",
+      "option": "Eingang {{number}}",
+      "unavailable": "Eingang {{number}} ist an diesem Gerät nicht verfügbar. Stattdessen werden beide Eingänge gemischt."
+    },
     "noBuiltInDetected": "Kein integriertes Mikrofon erkannt. Systemstandard wird verwendet.",
     "preferBuiltIn": {
       "description": "Externe Mikrofone können Latenz oder eine verringerte Transkriptionsqualität verursachen",
       "label": "Integriertes Mikrofon bevorzugen"
     },
     "systemDefault": "Systemstandard",
+    "testMic": {
+      "label": "Mikrofon testen",
+      "description": "Mikrofon öffnen und den Pegel beobachten, um den gewählten Eingang zu prüfen.",
+      "listening": "Hört auf {{input}} · {{device}}",
+      "level": "Eingangspegel",
+      "errors": {
+        "deviceLost": "Das Mikrofon wurde getrennt."
+      }
+    },
     "unknownDevice": "Unbekanntes Gerät",
     "using": "Verwendet: {{device}}",
     "warmHold": {

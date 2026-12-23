@@ -73,6 +73,8 @@ export interface PreferencesSectionProps {
   setMicrophoneSelectionMode: (mode: "system" | "built-in" | "specific") => void;
   setSelectedMicDevice: (deviceId: string, label: string) => void;
   setMicWarmHoldSeconds: (seconds: number) => void;
+  micInputChannel: number;
+  onMicInputChannelChange: (channel: number) => void;
   audioCuesEnabled: boolean;
   setAudioCuesEnabled: (value: boolean) => void;
   pauseMediaOnDictation: boolean;
@@ -128,6 +130,8 @@ export default function PreferencesSection({
   setMicrophoneSelectionMode,
   setSelectedMicDevice,
   setMicWarmHoldSeconds,
+  micInputChannel,
+  onMicInputChannelChange,
   audioCuesEnabled,
   setAudioCuesEnabled,
   pauseMediaOnDictation,
@@ -668,6 +672,8 @@ export default function PreferencesSection({
             onDeviceSelect={setSelectedMicDevice}
             onMicWarmHoldSecondsChange={setMicWarmHoldSeconds}
             onOpenPermissions={onOpenPermissions}
+            micInputChannel={micInputChannel}
+            onMicInputChannelChange={onMicInputChannelChange}
           />
           <SettingsPanelRow>
             <SettingsRow

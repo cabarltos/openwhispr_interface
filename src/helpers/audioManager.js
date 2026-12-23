@@ -71,6 +71,7 @@ import {
   resolvePreferredMicrophone,
   TRANSCRIPTION_AUDIO_CONSTRAINTS,
 } from "./microphoneSelection";
+import { attachInputChannel, captureChannelCount } from "./inputChannel";
 import { isStaleDeviceError } from "./staleMicDevice";
 import { describeMicStartError } from "./micStartError";
 import { shouldSaveDiscardedRecording } from "./discardedRecording";
@@ -1783,13 +1784,25 @@ class AudioManager {
     return STREAMING_PROVIDERS[name] ? name : defaultStreamingProviderName("dictation");
   }
 
+  // What the audio consumers (recorder, PCM worklets, speech gate, meters)
+  // hear: `stream` carrying the interface input the user pinned, or `stream`
+  // itself when none is pinned. Identity, health and recovery stay on `stream`.
+  _listenStream(stream) {
+    return attachInputChannel(stream, getSettings().micInputChannel);
+  }
+
   async getAudioConstraints(
     forceDefaultMic = false,
     refreshSystemDefault = false,
     waitForSystemDefault = false
   ) {
     const settings = getSettings();
-    const noProcessing = TRANSCRIPTION_AUDIO_CONSTRAINTS;
+    // A wider interface must be allowed to carry enough channels for the input
+    // the user pinned (Input 3 needs 3), or that input never reaches the app.
+    const noProcessing = {
+      ...TRANSCRIPTION_AUDIO_CONSTRAINTS,
+      channelCount: captureChannelCount(settings.micInputChannel),
+    };
 
     if (
       !forceDefaultMic &&
@@ -1944,12 +1957,13 @@ class AudioManager {
   // a cancel discards them without the audio ever leaving the renderer.
   _startPreRollRecorder(prepared, pcmTap) {
     try {
-      const recorder = new MediaRecorder(prepared.stream);
+      const listened = this._listenStream(prepared.stream);
+      const recorder = new MediaRecorder(listened);
       recorder.ondataavailable = (event) => {
         if (event.data && event.data.size > 0) prepared.chunks.push(event.data);
       };
       recorder.start(RECORDING_TIMESLICE_MS);
-      pcmTap?.attach(prepared.stream);
+      pcmTap?.attach(listened);
       prepared.recorder = recorder;
       prepared.pcmTap = pcmTap;
     } catch (e) {
@@ -2210,7 +2224,9 @@ class AudioManager {
         }
         this._silenceAnalyser = this._silenceCtx.createAnalyser();
         this._silenceAnalyser.fftSize = 2048;
-        this._silenceSource = this._silenceCtx.createMediaStreamSource(micStream);
+        this._silenceSource = this._silenceCtx.createMediaStreamSource(
+          this._listenStream(micStream)
+        );
         this._silenceSource.connect(this._silenceAnalyser);
         this._localSpeechGateState = createLocalSpeechGateState();
         const dataArray = new Uint8Array(this._silenceAnalyser.fftSize);
@@ -2258,7 +2274,7 @@ class AudioManager {
       this._batchPcmTap = preRoll ? prepared.pcmTap : freshTap;
       this._recordingSpool = this._startRecordingSpool();
       this.createBatchRecorder(micStream, preRoll);
-      freshTap?.attach(micStream);
+      freshTap?.attach(this._listenStream(micStream));
       preparedAdopted = true;
       this.isRecording = true;
       this.onStateChange?.({
@@ -2292,7 +2308,9 @@ class AudioManager {
       if (this._runsLocalPreview() && (showTranscriptionPreview || streamingCommit)) {
         try {
           this._previewAudioContext = new AudioContext({ sampleRate: 16000 });
-          this._previewSource = this._previewAudioContext.createMediaStreamSource(micStream);
+          this._previewSource = this._previewAudioContext.createMediaStreamSource(
+            this._listenStream(micStream)
+          );
           await this._previewAudioContext.audioWorklet.addModule(this.getWorkletBlobUrl());
           // The recorder's stop event can lag behind cleanup. Never restart
           // preview or mic recovery on its already released stream.
@@ -2370,7 +2388,7 @@ class AudioManager {
     // Adopting the pre-roll recorder keeps every chunk captured since key-down:
     // rebinding the handlers below transfers ownership with no gap and no
     // re-encode, and the seeded chunks become the recording's opening.
-    const recorder = adoption?.recorder ?? new MediaRecorder(micStream);
+    const recorder = adoption?.recorder ?? new MediaRecorder(this._listenStream(micStream));
     const segmentChunks = adoption ? [...adoption.chunks] : [];
     if (segmentChunks.length > 0) {
       this._receivedAudioData = true;
@@ -2574,17 +2592,20 @@ class AudioManager {
       }
       if (!this.isRecording) throw new Error("Recording stopped during microphone recovery");
 
+      // The replacement brings its own channel graph; the old one went with the
+      // old stream's tracks.
+      const listened = this._listenStream(replacement);
       this._silenceSource?.disconnect();
       if (this._silenceCtx && this._silenceAnalyser) {
-        this._silenceSource = this._silenceCtx.createMediaStreamSource(replacement);
+        this._silenceSource = this._silenceCtx.createMediaStreamSource(listened);
         this._silenceSource.connect(this._silenceAnalyser);
       }
       this._previewSource?.disconnect();
       if (this._previewAudioContext && this._previewProcessor) {
-        this._previewSource = this._previewAudioContext.createMediaStreamSource(replacement);
+        this._previewSource = this._previewAudioContext.createMediaStreamSource(listened);
         this._previewSource.connect(this._previewProcessor);
       }
-      this._batchPcmTap?.attach(replacement);
+      this._batchPcmTap?.attach(listened);
       this.createBatchRecorder(replacement);
     } finally {
       // Honor a stop/cancel that arrived mid-rotation even when the swap failed —
@@ -6713,7 +6734,7 @@ class AudioManager {
   startStreamingFallbackRecorder(stream) {
     try {
       const chunks = [];
-      const recorder = new MediaRecorder(stream);
+      const recorder = new MediaRecorder(this._listenStream(stream));
       const spoolChunk = this._recordingSpool?.addSegment(recorder.mimeType || "audio/webm");
       recorder.ondataavailable = (event) => {
         if (event.data?.size > 0) {
@@ -6772,7 +6793,9 @@ class AudioManager {
       throw new Error("Streaming audio pipeline is unavailable");
     }
     const swap = (async () => {
-      const nextSource = this.streamingAudioContext.createMediaStreamSource(replacement);
+      const nextSource = this.streamingAudioContext.createMediaStreamSource(
+        this._listenStream(replacement)
+      );
       nextSource.connect(this.streamingProcessor);
       this.streamingSource?.disconnect();
       this.streamingSource = nextSource;
@@ -7033,7 +7056,7 @@ class AudioManager {
         return false;
       }
       this.streamingAudioContext = audioContext;
-      this.streamingSource = audioContext.createMediaStreamSource(stream);
+      this.streamingSource = audioContext.createMediaStreamSource(this._listenStream(stream));
 
       // Level source for the live waveform: the batch path reads the
       // speech-gate analyser, which never attaches to streaming recordings.
